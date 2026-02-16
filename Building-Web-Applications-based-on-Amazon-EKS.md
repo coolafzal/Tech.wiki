@@ -37,3 +37,25 @@ kubectl version --client=true
 # Output Sample
 Client Version: v1.33.0-eks-802817d
 Kustomize Version: v5.6.0
+
+
+Install eksctl
+[Install eksctl](https://catalog.workshops.aws/eks-web-application/en-US/30-setting/200-eksctl#install-eksctl)
+There are various ways to deploy an Amazon EKS cluster. AWS console, CloudFormation, CDK, eksctl, and Terraform are examples.
+
+In this lab, we will deploy the cluster using eksctl.
+eksctl
+
+[eksctl ](https://eksctl.io/) is a CLI tool for easily creating and managing EKS clusters. It is written in Go language and deployed in CloudFormation form.
+
+Download the latest eksctl binary using the command below.
+
+curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz" | tar xz -C /tmp
+
+Move the binary to the location /usr/local/bin.
+
+sudo mv -v /tmp/eksctl /usr/local/bin
+
+Use the command below to check the installation.
+
+eksctl version
