@@ -1,3 +1,5 @@
+https://catalog.workshops.aws/eks-web-application/en-US/40-container/100-build-image
+
 kubectl
 [Install kubectl](https://catalog.workshops.aws/eks-web-application/en-US/30-setting/100-kubectl#install-kubectl)
 kubectl is the CLI that commands a Kubernetes cluster.
@@ -95,42 +97,3 @@ You should see something like:
 
 Docker version 24.x.x
 
-# Build Container Image
-
-cat << EOF > Dockerfile
-FROM nginx:latest
-RUN  echo '<h1> test nginx web page </h1>'  >> index.html
-RUN cp /index.html /usr/share/nginx/html
-EOF
-
-2	Create an image with the docker build command. In name, enter the name of the container image and in case of tag, if not named, you will have a value called latest. In this lab, you will write test-image by container image name. 
-docker build -t test-image .   
-1. Check the images created with the docker images command. 
-docker images  
-2. Run the image as a container with the docker run command. The command below uses a container image named test-image to run a container named test-nginx, which means that 8080 ports of the host and 80 ports of the container are mapped. 
-docker run -p 8080:80 --name test-nginx test-image  
-In other words, information passed to 8080 ports on the host is forwarded through the docker to 80 ports on the container.
-You can use the docker ps command to check which containers are running on the current host. Open a new terminal and type the command below.
-docker ps
-You can check the status by outputting logs from the container with the docker logs command.
-
-docker logs -f test-nginx
-
-You can access into the inside shell environment of the container with docker exec command. After access, you can apprehend the internal structure and exit through the exit command.
-
-docker exec -it test-nginx /bin/bash
-
-Stop running containers with docker stop command.
-
-docker stop test-nginx
-
-If you type the docker ps command again, you can see that the container that was just running has disappeared from the list.
-
-Delete the container with the docke rm command. The container deletion is possible only when the container is stopped.
-
-docker rm test-nginx
-
-Delete the container image with docke rmi command.
-
-docker rmi test-image
-￼
