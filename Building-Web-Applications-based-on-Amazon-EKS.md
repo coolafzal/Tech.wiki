@@ -60,7 +60,7 @@ Use the command below to check the installation.
 
 eksctl version
 
-Solution (Amazon Linux 2 / Cloud9 EC2)
+# Install Docker Solution (Amazon Linux 2 / Cloud9 EC2)
 Step 1 — Install Docker
 sudo yum update -y
 sudo yum install docker -y
