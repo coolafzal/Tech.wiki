@@ -94,3 +94,6 @@ docker --version
 You should see something like:
 
 Docker version 24.x.x
+
+# Build Container Image
+
