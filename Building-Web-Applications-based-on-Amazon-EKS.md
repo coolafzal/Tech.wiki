@@ -59,3 +59,38 @@ sudo mv -v /tmp/eksctl /usr/local/bin
 Use the command below to check the installation.
 
 eksctl version
+
+Solution (Amazon Linux 2 / Cloud9 EC2)
+Step 1 — Install Docker
+sudo yum update -y
+sudo yum install docker -y
+
+Step 2 — Start Docker Service
+sudo service docker start
+
+
+or (if systemctl is available):
+
+sudo systemctl start docker
+
+Step 3 — Enable Docker at Boot
+sudo systemctl enable docker
+
+Step 4 — Add ec2-user to Docker Group
+
+Without this, you'll need sudo every time.
+
+sudo usermod -aG docker ec2-user
+
+
+Then log out and log back in (or run):
+
+newgrp docker
+
+Step 5 — Verify Installation
+docker --version
+
+
+You should see something like:
+
+Docker version 24.x.x
