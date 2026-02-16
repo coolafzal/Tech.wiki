@@ -97,3 +97,50 @@ You should see something like:
 
 Docker version 24.x.x
 
+# IAM Role for ECR from EC2
+Option 1 — Attach an Inline Policy (Best Immediate Fix)
+
+Inline policies do NOT count toward the 10 managed policy limit.
+
+Steps:
+
+Go to
+IAM → Roles → EksWorkshopIdeRole
+
+Click Add permissions
+
+Choose Create inline policy
+
+Select JSON
+
+Paste:
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ecr:CreateRepository",
+        "ecr:DescribeRepositories",
+        "ecr:DeleteRepository",
+        "ecr:GetAuthorizationToken",
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:CompleteLayerUpload",
+        "ecr:UploadLayerPart",
+        "ecr:InitiateLayerUpload",
+        "ecr:PutImage",
+        "ecr:BatchGetImage"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+
+
+Name it: ECRInlineAccess
+
+Create policy.
+
+Retry your ECR command — it should work immediately.
+
