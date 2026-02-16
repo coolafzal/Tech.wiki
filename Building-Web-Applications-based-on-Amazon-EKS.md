@@ -98,6 +98,7 @@ You should see something like:
 Docker version 24.x.x
 
 # IAM Role for ECR from EC2
+
 Option 1 — Attach an Inline Policy (Best Immediate Fix)
 
 Inline policies do NOT count toward the 10 managed policy limit.
